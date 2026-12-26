@@ -1,12 +1,19 @@
 - hosts: k8s
   tasks:
-    - name: Copy Pod file
-      copy:
-        src: pod.yml
-        dest: /home/ubuntu/pod.yml
-
-    - name: Create Pod
-      command: kubectl apply -f /home/ubuntu/pod.yml
+    - name: Create Apache Pod
+      command: kubectl apply -f -
+      args:
+        stdin: |
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: apache-pod
+          spec:
+            containers:
+              - name: apache
+                image: httpd
+                ports:
+                  - containerPort: 80
 
     - name: Wait for Pod
-      command: kubectl wait --for=condition=Ready pod/nginx-pod --timeout=180s
+      command: kubectl wait --for=condition=Ready pod/apache-pod --timeout=180s
