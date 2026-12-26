@@ -1,0 +1,12 @@
+- hosts: k8s
+  tasks:
+    - name: Copy Pod file
+      copy:
+        src: pod.yml
+        dest: /home/ubuntu/pod.yml
+
+    - name: Create Pod
+      command: kubectl apply -f /home/ubuntu/pod.yml
+
+    - name: Wait for Pod
+      command: kubectl wait --for=condition=Ready pod/nginx-pod --timeout=180s
